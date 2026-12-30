@@ -43,7 +43,7 @@ phone doctor
 phone snapshot
 ```
 
-You can also run without installing globally via `npx -y phone-cli devices`. Global installation provides both the `phone` binary and the `phone-cli` alias.
+You can also run without installing globally via `npx -y phone-cli devices`. Global installation provides both the `phone` binary and the `phone-cli` alias. For timing-sensitive flows and apps with auto-hiding overlays (such as video player controls), prefer the global `phone` binary with `phone daemon start` and `--daemon`: invoking `npx phone-cli` on every step adds roughly 3.3 s of `npx` startup overhead per call even when the warm daemon is running (measured at 3,499 ms for `npx phone-cli --version` vs 12 ms for the cached `phone` binary and 497 ms for a warm `phone --daemon snapshot`).
 
 Prebuilt npm and GitHub Release binaries ship for macOS (`arm64`, `x64`) and Linux (`x64`). Windows and Linux (`arm64`) require building from source with Rust (`git clone https://github.com/lusor-ai/phone-cli && cd phone-cli/crates && cargo build --release -p phone-cli`).
 

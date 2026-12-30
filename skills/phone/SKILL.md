@@ -17,6 +17,8 @@ npm install -g phone-cli
 
 You can also run it without a global install via `npx -y phone-cli`. The installed command is `phone` (alias `phone-cli`). Prebuilt binaries ship for macOS (`arm64`, `x64`) and Linux (`x64`); build from source with Rust on Windows and Linux (`arm64`). Platform details are in `https://github.com/lusor-ai/phone-cli/blob/main/skills/phone/install.md`.
 
+For timing-sensitive flows and apps with auto-hiding overlays (such as video player controls), install globally and run `phone daemon start` with `--daemon` instead of invoking `npx phone-cli` on every step. Per-call `npx` startup adds roughly 3.3 s of overhead even when the warm daemon is running (3,499 ms vs 12 ms for the cached binary; 497 ms for a warm `phone --daemon snapshot`), which can miss 2 to 3 s overlay timers.
+
 If `phone` is not installed or no phone is connected yet, read `https://github.com/lusor-ai/phone-cli/blob/main/skills/phone/onboarding.md`. If setup or `phone doctor` fails, read `https://github.com/lusor-ai/phone-cli/blob/main/skills/phone/install.md`. For agent-specific MCP setup snippets, read `https://github.com/lusor-ai/phone-cli/blob/main/skills/phone/setup-prompt.md`.
 
 ## Capabilities
